@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <title>Account &amp; Data Deletion — City Guide (دليل المدينة)</title>
+  <meta name="description" content="Official account and data deletion page for City Guide (دليل المدينة). Delete your account in-app or submit a verified external deletion request after uninstalling.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge" aria-hidden="true">🏙️</span>
+        <span>
+          City Guide · دليل المدينة
+          <span class="brand-sub">Capital Gardens · حدائق العاصمة</span>
+        </span>
+      </a>
+      <nav class="nav-bar" aria-label="Main navigation">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="../privacy/">Privacy</a>
+        <a class="nav-link" href="./" aria-current="page">Delete account</a>
+        <a class="nav-link" href="../contact/">Contact</a>
+        <a class="lang-switch" href="../../delete-account/" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <span class="eyebrow">City Guide · دليل المدينة · com.hadayek.guide</span>
+      <h1>Request Account &amp; Data Deletion</h1>
+      <p class="lead">
+        <strong>City Guide (دليل المدينة)</strong> users can permanently delete their account and associated personal data immediately inside the app, or submit an external deletion request from this public webpage without signing in or reinstalling the app.
+      </p>
+      <p class="meta">Last updated: 24 December 2026</p>
+    </section>
+
+    <section class="card">
+      <h2>Option 1: Immediate In-App Account Deletion (Fastest)</h2>
+      <p>If City Guide is still installed on your device and you can sign in:</p>
+      <ol>
+        <li>Open <strong>City Guide (دليل المدينة)</strong> and sign in to your account.</li>
+        <li>Go to <strong>Account</strong> → <strong>Settings</strong> → <strong>Privacy &amp; safety</strong>.</li>
+        <li>Tap <strong>Permanently delete account</strong>, review the notice, and tap <strong>Confirm permanent deletion</strong>.</li>
+      </ol>
+      <div class="notice">
+        In-app deletion executes immediately using your authenticated session: the backend freezes new writes for the account, removes unpublished private storage files owned by your account, deletes your authentication identity and linked personal records, clears account-scoped local device data, and signs you out.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Option 2: External Deletion Request (After Uninstalling the App)</h2>
+      <p>
+        If you have uninstalled the app or cannot open it, use the request builder below to prepare and send a deletion request to our official support address <a class="ltr" href="mailto:cityguide.support.eg@gmail.com">cityguide.support.eg@gmail.com</a>.
+      </p>
+
+      <div class="notice warning">
+        <strong>Identity Verification Required Before Execution:</strong>
+        To prevent unauthorized deletion of another person’s account, your request must be sent from the <strong>exact email address registered with your City Guide account</strong> (either your email/password login address or the Google account email used to sign in). Support will send a confirmation reply to that address, and permanent deletion is executed only after you reply directly to confirm ownership.
+        <br>
+        <strong>City Guide support will never ask for your password, Google password, or one-time verification codes.</strong>
+      </div>
+
+      <form id="deletion-request-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="request-scope">Request type</label>
+          <select id="request-scope" name="request_scope" required>
+            <option value="full-account">Permanently delete my account and associated personal data</option>
+            <option value="listing-personal-data">Remove personal details from a published directory listing</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="account-email">Registered account email address</label>
+          <span class="hint" id="email-hint">Enter the exact email used to register or sign in with Google, and send the email from that same address.</span>
+          <input id="account-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-hint" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="signin-method">Sign-in method used</label>
+          <select id="signin-method" name="signin_method" required>
+            <option value="Email and password">Email and password</option>
+            <option value="Google Sign-In">Google Sign-In</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="public-username">Public username in City Guide (optional)</label>
+          <span class="hint" id="username-hint">Optional; helps locate your record faster if you remember it.</span>
+          <input id="public-username" name="username" type="text" autocomplete="username" aria-describedby="username-hint" maxlength="80">
+        </div>
+
+        <div class="field">
+          <label for="extra-details">Additional details (optional)</label>
+          <span class="hint" id="details-hint">If requesting removal of personal details from a published listing, mention the listing name only — never include passwords.</span>
+          <textarea id="extra-details" name="details" aria-describedby="details-hint" maxlength="500"></textarea>
+        </div>
+
+        <div class="checkbox-row">
+          <input id="confirm-verification" type="checkbox" required>
+          <label for="confirm-verification">
+            I will send this request from my registered email address, understand that support will verify account ownership by email reply before executing deletion, and understand that deletion is permanent.
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Open Prepared Email Request</button>
+          <button type="button" id="copy-request-btn" class="btn btn-secondary">Copy Request Text Instead</button>
+        </div>
+
+        <div id="deletion-form-status" class="status-box" role="status" aria-live="polite" hidden></div>
+        <pre id="deletion-template-preview" class="template-preview" hidden></pre>
+      </form>
+
+      <noscript>
+        <div class="notice">
+          Send your account deletion request directly from your registered email address to <a class="ltr" href="mailto:cityguide.support.eg@gmail.com?subject=City%20Guide%20%E2%80%94%20Permanent%20Account%20Deletion%20Request">cityguide.support.eg@gmail.com</a>. Include your sign-in method (Email/Password or Google) and never share passwords.
+        </div>
+      </noscript>
+    </section>
+
+    <section class="card">
+      <h2>Data Deleted vs. Data Retained</h2>
+      <p>
+        The table below reflects the actual City Guide backend deletion lifecycle when your account is deleted:
+      </p>
+
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data category</th>
+              <th>Action on account deletion</th>
+              <th>Details &amp; retention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Authentication identity &amp; sessions</td>
+              <td><strong>Permanently deleted</strong></td>
+              <td>Your auth account is deleted and active sessions/refresh tokens are revoked. Deleting your City Guide account does not delete your external Google account.</td>
+            </tr>
+            <tr>
+              <td>Profile metadata, public username &amp; optional phone</td>
+              <td><strong>Permanently deleted</strong></td>
+              <td>Your contributor profile, unique public handle, and optional profile contact number are permanently removed.</td>
+            </tr>
+            <tr>
+              <td>Saved places (Favorites), ratings &amp; comments</td>
+              <td><strong>Permanently deleted</strong></td>
+              <td>All cloud favorites, star ratings, and written comments tied to your account ID are automatically deleted.</td>
+            </tr>
+            <tr>
+              <td>Contribution points &amp; reward history</td>
+              <td><strong>Permanently deleted</strong></td>
+              <td>Your personal points balance, award history, score transitions, and leaderboard placement are permanently removed.</td>
+            </tr>
+            <tr>
+              <td>Pending submissions, unpublished private photos &amp; feedback</td>
+              <td><strong>Permanently deleted</strong></td>
+              <td>All pending listing requests, feedback/suggestions/reports, and unpublished private media files owned by your account in cloud storage are removed before identity erasure completes.</td>
+            </tr>
+            <tr>
+              <td>Block list, participation consent, personal inbox &amp; push tokens</td>
+              <td><strong>Permanently deleted</strong></td>
+              <td>Blocked-user entries, rule consents, recipient-only inbox notifications, read/hide state, and registered FCM device tokens are deleted.</td>
+            </tr>
+            <tr>
+              <td>Previously approved public business listings &amp; approved public photos</td>
+              <td><strong>May remain detached from your identity</strong></td>
+              <td>Verified business/service listings already published in the public directory may remain as independent directory entries with no link to your account. If a published listing contains your personal phone number or private details, email <span class="ltr">cityguide.support.eg@gmail.com</span> to request removal.</td>
+            </tr>
+            <tr>
+              <td>De-identified internal moderation integrity markers &amp; aggregate counts</td>
+              <td><strong>Limited retention without user linkage</strong></td>
+              <td>Internal moderator/verifier references are nullified (unlinked from your account) and non-personal aggregate counts remain to preserve directory integrity.</td>
+            </tr>
+            <tr>
+              <td>Hosting security logs &amp; encrypted disaster-recovery backups</td>
+              <td><strong>Provider retention cycle</strong></td>
+              <td>Infrastructure security logs and restricted encrypted backups follow our hosting provider’s (Supabase) retention schedules and are never used to restore deleted accounts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Expected Processing Timeframe</h2>
+      <ul>
+        <li><strong>In-app deletion:</strong> Immediate upon confirmation inside the app.</li>
+        <li><strong>External email request acknowledgment &amp; verification email:</strong> Within <strong>3 business days</strong> of receiving your message from your registered email address.</li>
+        <li><strong>Permanent deletion completion after ownership confirmation:</strong> Within <strong>7 business days</strong>, followed by a completion confirmation email.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>City Guide · دليل المدينة (<span class="ltr">com.hadayek.guide</span>)</div>
+    <div class="footer-links">
+      <a href="../">Home</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../contact/">Contact</a>
+      <a href="../../delete-account/" hreflang="ar" lang="ar">العربية</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>
